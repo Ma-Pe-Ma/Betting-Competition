@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-06-29 00:06+0200\n"
+"POT-Creation-Date: 2026-12-29 20:10+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,18 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+#: app/__init__.py:111
+msgid "Access denied"
+msgstr ""
+
+#: app/__init__.py:115
+msgid "The page cannot be found!"
+msgstr ""
+
+#: app/__init__.py:119
+msgid "Something went wrong on our side, please contact us!"
+msgstr ""
 
 #: app/admin.py:33
 msgid "Match data updating failed!"
@@ -287,7 +299,7 @@ msgstr ""
 msgid "Invalid data sent!"
 msgstr ""
 
-#: app/chat.py:76
+#: app/chat.py:73
 msgid "Comment posted successfully!"
 msgstr ""
 
@@ -340,67 +352,6 @@ msgstr ""
 
 #: app/results.py:24
 msgid "The username has not been specified."
-msgstr ""
-
-#: app/templates/error-handling/page-403.html:3
-msgid "Page 403"
-msgstr ""
-
-#: app/templates/error-handling/page-403.html:10
-msgid "Access denied"
-msgstr ""
-
-#: app/templates/error-handling/page-403.html:11
-msgid "You don't have the proper privileges to see this page."
-msgstr ""
-
-#: app/templates/error-handling/page-403.html:12
-msgid "Sign in"
-msgstr ""
-
-#: app/templates/error-handling/page-404.html:3
-msgid "Page 404"
-msgstr ""
-
-#: app/templates/error-handling/page-404.html:10
-msgid "The page cannot be found!"
-msgstr ""
-
-#: app/templates/error-handling/page-404.html:11
-msgid "You are probably at the wrong place."
-msgstr ""
-
-#: app/templates/error-handling/page-404.html:12
-#: app/templates/error-handling/page-500.html:12
-msgid "Homepage"
-msgstr ""
-
-#: app/templates/error-handling/page-500.html:3
-msgid "Page 500"
-msgstr ""
-
-#: app/templates/error-handling/page-500.html:10
-msgid "Internal Server Error"
-msgstr ""
-
-#: app/templates/error-handling/page-500.html:11
-msgid "Something went wrong on our side, please contact us!"
-msgstr ""
-
-#: app/templates/error-handling/page-503.html:3
-msgid "Page 503"
-msgstr ""
-
-#: app/templates/error-handling/page-503.html:10
-msgid "Service unavailable"
-msgstr ""
-
-#: app/templates/error-handling/page-503.html:11
-msgid "The server is down for maintenance. Please come back a few moments later!"
-msgstr ""
-
-#: app/templates/error-handling/page-503.html:12
-msgid "Admin-page"
 msgstr ""
 
 #: app/templates/notifications/match-reminder-push.html:2

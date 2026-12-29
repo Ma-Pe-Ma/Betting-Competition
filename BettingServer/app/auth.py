@@ -361,12 +361,15 @@ def check_auth_status():
             if row.message is not None and row.message != '':
                 messages.append({'message' : row.message, 'type' : 'info'})        
 
+        comment_nr = cache.get('comment_nr')
+
         return {
             'role' : (1 if g.user['admin'] else 0),
             'hash' : current_app.config['IDENT_URL'].format(email_hash=g.user['email_hash']),
             'username' : g.user['username'],
             'messages' : messages,
-            'timezone' : g.user['timezone']
+            'timezone' : g.user['timezone'],
+            'commentNr': comment_nr.get(g.user['username'], 0) if comment_nr is not None else 0
         }
 
     session['username'] = None

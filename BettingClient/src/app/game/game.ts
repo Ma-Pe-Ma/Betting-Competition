@@ -53,6 +53,10 @@ export class Game {
 		this.alerts.splice(this.alerts.indexOf(alert), 1);
   }
 
+  get unseenCommentNr(): number {
+    return this.auth.getUser()?.commentNr ?? 0;
+  }
+
   isMaintenance() {
     const user = this.auth.getUser();
 

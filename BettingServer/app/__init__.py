@@ -1,7 +1,6 @@
 import os
 
 from flask import Flask
-from flask import render_template
 from flask import g
 from flask import request
 from flask import session, has_request_context
@@ -17,7 +16,7 @@ from app.notification import notification_handler
 from app.config import Default
 
 from flask_cors import CORS
-from flask_babel import Babel
+from flask_babel import Babel, gettext
 from pathlib import Path
 
 def create_app(instance_path = None):
@@ -57,7 +56,10 @@ def create_app(instance_path = None):
     cache_handler.init_cache(app)
     time_handler.init_time_handler(app)
 
-    if os.environ.get("RUN_SCHEDULER") == True:
+    # the jobs can be called directly from requests too, so they need the app even if the scheduler is not started here
+    scheduler_handler.scheduler.app = app
+
+    if os.environ.get("RUN_SCHEDULER", "").lower() in ("1", "true"):
         scheduler_handler.init_scheduler(app)
 
     notification_handler.init_notifier(app)
@@ -105,15 +107,15 @@ def create_app(instance_path = None):
         cache_handler.cache.set('comment_nr', {}, timeout=0)
 
     @app.errorhandler(403)
-    def page_403(e):
-        return render_template('/error-handling/page-403.html'), 403
+    def forbidden(e):
+        return gettext('Access denied'), 403
 
     @app.errorhandler(404)
-    def page_404(e):
-        return render_template('/error-handling/page-404.html'), 404
+    def not_found(e):
+        return gettext('The page cannot be found!'), 404
 
     @app.errorhandler(500)
-    def page_500(e):
-        return render_template('/error-handling/page-500.html'), 500
+    def internal_error(e):
+        return gettext('Something went wrong on our side, please contact us!'), 500
 
     return app
