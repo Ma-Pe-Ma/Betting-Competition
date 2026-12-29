@@ -1,38 +1,34 @@
 import { Component } from '@angular/core';
-import { CommonModule, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { LocalDatePipe } from '../../../pipes/local-date-pipe';
-import { AuthService } from '../../../service/auth-service';
+import { DayNamePipe } from '../../../pipes/day-name-pipe';
 import { MatchModal } from '../../modals/match-modal/match-modal';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { paths } from '../../../paths';
 
 @Component({
   selector: 'app-admin-match',
-  imports: [CommonModule, DecimalPipe, LocalDatePipe],
-  templateUrl: './admin-match.html'
+  imports: [DecimalPipe, DayNamePipe],
+  templateUrl: './admin-match.html',
+  styleUrl: './admin-match.scss'
 })
 export class AdminMatch {
-  matches: Match[] = []
-  timeZone: string = "";
+  days: Day[] = [];
 
-  user: User;
-
-  constructor(private http: HttpClient, private authService: AuthService,  private modalService: NgbModal) {
-    this.user = this.authService.getUser();
+  constructor(private http: HttpClient, private modalService: NgbModal) {
     this.fetchMatches();
   }
 
   fetchMatches() {
     let adminMatchPath = paths.admin.match.list;
 
-    this.http.get<Match[]>(adminMatchPath)
+    this.http.get<Day[]>(adminMatchPath)
       .subscribe({
-        next: (matches: Match[]) => {
-          this.matches = matches;
+        next: (days: Day[]) => {
+          this.days = days;
         },
         error: (err: HttpErrorResponse) => {
-          console.error('Error fetching group results:', err);
+          console.error('Error fetching matches:', err);
         }
       });
   }
@@ -54,7 +50,8 @@ export class AdminMatch {
     this.http.get(updateMatchPath, {responseType: 'text'})
       .subscribe({
         next: (message: string) => {
-          console.error('Succesfully fetched matches:', message);
+          console.log('Successfully updated matches:', message);
+          this.fetchMatches();
         },
         error: (err: HttpErrorResponse) => {
           console.error('Error updating matches:', err.error);

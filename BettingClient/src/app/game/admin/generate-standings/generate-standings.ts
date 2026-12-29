@@ -6,7 +6,8 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 @Component({
   selector: 'app-generate-standings',
   imports: [NgbAlertModule],
-  templateUrl: './generate-standings.html'
+  templateUrl: './generate-standings.html',
+  styleUrl: './generate-standings.scss'
 })
 export class GenerateStandings {
   emails: string = "";

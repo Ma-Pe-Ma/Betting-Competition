@@ -52,8 +52,8 @@ export class TournamentResult {
     bet.success = success;
   }
 
-  getSuccessName(success: number) {
-    return RESULTNAME_MAP[success];
+  getSuccessName(success: number | null) {
+    return RESULTNAME_MAP[success ?? 0];
   }
 
   close(alert: Alert) {

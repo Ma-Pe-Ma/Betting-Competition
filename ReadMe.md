@@ -209,15 +209,11 @@ On the server side, the translation is implemented with `Flask-Babel` so the sit
     pybabel update -i ./app/assets/translations/messages.pot -d ./app/assets/translations
     pybabel compile -d ./app/assets/translations
 
-## TO-DO
-* create static demo page for new client
-* clean-up statistics + score calculation
-* create SQL views
-* admin gui cleanup
+## Backlog
 
-### Backlog
+Originally these functionalities were planned, but later they were abandoned:
+
 * check foreign key relations in DB
-* trim whitespaces with angular
 * email notification/smtp?
 * session handling with Flask-login
 * Add timezone selector for user

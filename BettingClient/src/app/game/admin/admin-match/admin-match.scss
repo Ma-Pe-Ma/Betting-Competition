@@ -1,0 +1,12 @@
+/* Both team names get equal space and are truncated instead of widening the row. */
+.team {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Keeps the longer (translated) column titles inside their columns on phones. */
+@media (max-width: 575.98px) {
+    .admin-match-header {
+        font-size: .65rem;
+    }
+}

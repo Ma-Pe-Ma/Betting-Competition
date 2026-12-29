@@ -1007,6 +1007,22 @@
           <context context-type="linenumber">31,32</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="noTeam" datatype="html">
+        <source>No team file selected!</source>
+        <target>Nincs csapatfájl kiválasztva!</target>
+      </trans-unit>
+      <trans-unit id="noTranslation" datatype="html">
+        <source>No translation file selected!</source>
+        <target>Nincs fordításfájl kiválasztva!</target>
+      </trans-unit>
+      <trans-unit id="noFile" datatype="html">
+        <source>No file selected!</source>
+        <target>Nincs fájl kiválasztva!</target>
+      </trans-unit>
+      <trans-unit id="confirmDbUpload" datatype="html">
+        <source>This will replace the live database, and all current data will be lost! Are you sure you want to continue?</source>
+        <target>Ez felülírja az éles adatbázist, és minden jelenlegi adat elveszik! Biztosan folytatod?</target>
+      </trans-unit>
       <trans-unit id="scheduledTasks" datatype="html">
         <source>Scheduled tasks</source>
         <target>Ütemezett feladatok</target>
@@ -1193,7 +1209,7 @@
       </trans-unit>
       <trans-unit id="maintenanceDescription" datatype="html">
         <source>The site is under maintenance! Please try again in a few minutes.</source>
-        <target></target>
+        <target>Az oldal karbantartás alatt áll! Kérjük, próbáld újra néhány perc múlva.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/game/game.html</context>
           <context context-type="linenumber">53,56</context>
@@ -1343,7 +1359,7 @@
       </trans-unit>
       <trans-unit id="odd" datatype="html">
         <source>Odd</source>
-        <<target>Szorzó</target>
+        <target>Szorzó</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/game/group-bet/group-after/group-after.html</context>
           <context context-type="linenumber">75,76</context>

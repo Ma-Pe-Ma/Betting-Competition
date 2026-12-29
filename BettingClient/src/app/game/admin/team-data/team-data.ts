@@ -24,12 +24,12 @@ export class TeamData {
 
   uploadFiles() {
     if (!this.fileMap.get('team')) {
-      this.alerts.push({message: $localize`@@noTeam: No team file selected!`, type: 'danger'} as Alert); 
+      this.alerts.push({message: $localize`:@@noTeam:No team file selected!`, type: 'danger'} as Alert); 
       return;
     } 
 
     if (!this.fileMap.get('translation')) {
-      this.alerts.push({message: $localize`@@noTranslation: No translation file selected!`, type: 'danger'} as Alert); 
+      this.alerts.push({message: $localize`:@@noTranslation:No translation file selected!`, type: 'danger'} as Alert); 
       return;
     } 
 
