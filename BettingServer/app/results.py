@@ -24,28 +24,28 @@ def results_by_user():
         return '', gettext('The username has not been specified.')
 
     query_string = """SELECT match.id, tr1.translation AS team1, tr2.translation AS team2, match.goal1 AS goal1, match.goal2 AS goal2, match.odd1, match.oddX, match.odd2,
-                            match_prize.goal1 AS bgoal1, match_prize.goal2 AS bgoal2, COALESCE(match_prize.bonus * match_prize.bet, 0) AS bonus, COALESCE(match_prize.multiplier * match_prize.bet, 0) AS prize, COALESCE(match_prize.bet, 0) AS bet,
-                            COALESCE((match_prize.bonus + match_prize.multiplier - 1) * match_prize.bet, 0) AS diff, COALESCE(match_prize.success, 0) AS success, 
+                            match_prize.goal1 AS bgoal1, match_prize.goal2 AS bgoal2, match_prize.bonus * match_prize.bet AS bonus, match_prize.multiplier * match_prize.bet AS prize, match_prize.bet,
+                            match_prize.diff, COALESCE(match_prize.success, 0) AS success, 
                             (strftime('%w', match.local_datetime) + 6) % 7 AS weekday, date(match.local_datetime) AS date, strftime('%H:%M', match.local_datetime) AS time, match.datetime
                         FROM (SELECT match.*, time_converter(match.datetime, 'utc', :tz) AS local_datetime FROM match) AS match 
                         LEFT JOIN match_prize ON match_prize.id = match.id AND match_prize.username = :u 
                         LEFT JOIN team_translation AS tr1 ON tr1.name=match.team1 AND tr1.language = :l 
                         LEFT JOIN team_translation AS tr2 ON tr2.name=match.team2 AND tr2.language = :l 
-                        WHERE unixepoch(match.datetime) <= unixepoch(:now) 
-                        ORDER BY match.datetime"""
+                        WHERE unixepoch(match.datetime) <= unixepoch(:now)"""
 
     query_string =  "WITH match_prize AS (" + score_calculator.match_evaluation_query_string + '''),
     results AS (SELECT *,
             COALESCE(:starting_bet_amount - :group_and_tournament_bet_credit 
               + (CASE WHEN datetime(datetime) > datetime(:group_evaluation) THEN :group_bonus ELSE 0 END)
-              + SUM(diff) OVER (ROWS BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING), :starting_bet_amount) AS balance,
-            SUM(success) OVER (PARTITION BY 1) AS sum_success
+              + SUM(diff) OVER (ORDER BY datetime, id), :starting_bet_amount) AS balance,
+            SUM(success) OVER () AS sum_success
         FROM (''' + query_string + ''')
     )
 
     SELECT *,
         (SELECT :starting_bet_amount - :group_and_tournament_bet_credit + :group_bonus + SUM(diff) FROM results WHERE datetime(results.datetime) <= datetime(:group_evaluation)) AS after_group
     FROM results
+    ORDER BY datetime, id
     '''
     group_and_tournament_bet_credit = score_calculator.get_group_and_tournament_bet_amount(username)
     
@@ -102,7 +102,7 @@ def results_by_match():
 
     match_query_string = '''WITH match_prize AS (''' + score_calculator.match_evaluation_query_string + ''') SELECT tr1.translation AS team1, tr2.translation AS team2, match.id AS id, tr3.translation AS round, match.goal1 AS goal1, match.goal2 AS goal2, 
                                 match_prize.bonus * match_prize.bet AS bonus, match_prize.multiplier * match_prize.bet AS prize, match_prize.bet AS bet, 
-                                (match_prize.bonus * match_prize.bet + match_prize.multiplier * match_prize.bet - match_prize.bet) AS credit_diff, match_prize.success, 
+                                match_prize.diff AS credit_diff, match_prize.success, 
                                 bet_user.username AS username, match_prize.goal1 AS bgoal1, match_prize.goal2 AS bgoal2, 
                                 match.odd1, match.odd2, match.oddX 
                             FROM match 

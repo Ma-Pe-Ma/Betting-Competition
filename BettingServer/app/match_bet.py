@@ -30,7 +30,7 @@ def match_bet():
                         "FROM (SELECT match.*, time_converter(match.datetime, 'utc', :tz) AS local_datetime FROM match) AS match "
                         "LEFT JOIN team_translation AS tr1 ON tr1.name = match.team1 AND tr1.language = :l "
                         "LEFT JOIN team_translation AS tr2 ON tr2.name = match.team2 AND tr2.language = :l "
-                        "LEFT JOIN (SELECT * FROM match_bet WHERE username = :u ) AS bet ON bet.match_id = match.id "
+                        "LEFT JOIN match_bet AS bet ON bet.match_id = match.id AND bet.username = :u "
                         "WHERE match.id = :match_id")
 
     result = get_db().session.execute(query_string, {'match_id' : match_id, 'now' : time_handler.get_now_time_string_with_seconds(), 'u' : g.user['username'], 'l' : session['language'], 'tz' : g.user['timezone']})

@@ -20,12 +20,12 @@ def get_player_standings(language = None):
     daily_point_parameters = score_calculator.get_daily_point_parameters()
     daily_point_parameters.update({'now' : time_handler.get_now_time_object().strftime('%Y-%m-%dT%H:%M:%SZ'), 'l' : language})
 
-    user_query = score_calculator.get_daily_points_by_current_time_query(users='SELECT username FROM bet_user ORDER BY UPPER(username)')
+    user_query = score_calculator.get_daily_points_by_current_time_query(users='SELECT username FROM bet_user')
     user_query = '''
             SELECT days.date, days.point, days.username, REPLACE(:s, '{email_hash}', bet_user.email_hash) AS image_path
             FROM ( ''' + user_query + ''' ) AS days
             LEFT JOIN bet_user ON bet_user.username = days.username
-            ORDER BY UPPER(bet_user.username)
+            ORDER BY UPPER(bet_user.username), days.date
         '''
         
     all_user_result = get_db().session.execute(text(user_query), daily_point_parameters)
