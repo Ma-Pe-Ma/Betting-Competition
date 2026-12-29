@@ -30,8 +30,13 @@
     <ul class="nav nav-pills justify-content-center">
         @for (route of routes; track route;) {
             <li class="nav-item"><a [routerLink]="route.path"
+                                    class="position-relative"
                                     [class]="route.path == currentLocation ? 'nav-link active' : 'nav-link'"
-                                    [attr.aria-current]="route.path == currentLocation ? 'page' : null">{{route.title}}</a></li>    
+                                    [attr.aria-current]="route.path == currentLocation ? 'page' : null">{{route.title}}
+                @if (route.path === 'chat' && unseenCommentNr > 0) {
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger z-1">{{ unseenCommentNr > 99 ? '99+' : unseenCommentNr }}</span>
+                }
+            </a></li>    
         }
     </ul>
 

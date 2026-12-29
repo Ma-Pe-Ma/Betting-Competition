@@ -65,10 +65,7 @@ def chat_page():
 
     comment_nr = cache.get('comment_nr')
     for name in names:
-        if name.username not in comment_nr:
-            comment_nr[name.username] = 0
-        else:
-            comment_nr[name.username] += 1
+        comment_nr[name.username] = comment_nr.get(name.username, 0) + 1
     
     comment_nr[g.user['username']] = 0
     cache.set('comment_nr', comment_nr, timeout=0)

@@ -47,6 +47,9 @@ export class Chat {
     this.http.get<ChatMessage[]>(chatMessagesPath, {params})
       .subscribe({
         next: (chatMessages: ChatMessage[]) => {
+          // the server resets the unseen counter when the comments are fetched
+          this.authService.updateUserField({commentNr: 0});
+
           if (age == '>') {
             this.chatMessages.push(...chatMessages);
 

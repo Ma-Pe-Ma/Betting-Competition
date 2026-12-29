@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-06-29 00:06+0200\n"
+"POT-Creation-Date: 2026-12-29 20:10+0100\n"
 "PO-Revision-Date: 2024-06-02 16:13+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hu\n"
@@ -17,6 +17,18 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+#: app/__init__.py:111
+msgid "Access denied"
+msgstr "Hozzáférés megtagadva"
+
+#: app/__init__.py:115
+msgid "The page cannot be found!"
+msgstr "Az oldal nem található."
+
+#: app/__init__.py:119
+msgid "Something went wrong on our side, please contact us!"
+msgstr "Valami hiba történt a részünkről, kérlek vedd fel a kapcsolatot!"
 
 #: app/admin.py:33
 msgid "Match data updating failed!"
@@ -288,7 +300,7 @@ msgstr "Nem megfelelő referencia idő a kommentek lekéréséhez."
 msgid "Invalid data sent!"
 msgstr "Érvényelen üzenet!"
 
-#: app/chat.py:76
+#: app/chat.py:73
 msgid "Comment posted successfully!"
 msgstr "Hozzászólás sikeresen rögzítve!"
 
@@ -342,69 +354,6 @@ msgstr "Sikeres fogadás a következő meccsre: %(id)s!"
 #: app/results.py:24
 msgid "The username has not been specified."
 msgstr "A felhasználónév nem lett megadva."
-
-#: app/templates/error-handling/page-403.html:3
-msgid "Page 403"
-msgstr "403-as oldal"
-
-#: app/templates/error-handling/page-403.html:10
-msgid "Access denied"
-msgstr "Hozzáférés megtagadva"
-
-#: app/templates/error-handling/page-403.html:11
-msgid "You don't have the proper privileges to see this page."
-msgstr "Nincs megfelelő jogosultságod megtekinteni az oldalt."
-
-#: app/templates/error-handling/page-403.html:12
-msgid "Sign in"
-msgstr "Bejelentkezés"
-
-#: app/templates/error-handling/page-404.html:3
-msgid "Page 404"
-msgstr "404-es oldal"
-
-#: app/templates/error-handling/page-404.html:10
-msgid "The page cannot be found!"
-msgstr "Az oldal nem található."
-
-#: app/templates/error-handling/page-404.html:11
-msgid "You are probably at the wrong place."
-msgstr "Valószínűleg rossz helyen vagy."
-
-#: app/templates/error-handling/page-404.html:12
-#: app/templates/error-handling/page-500.html:12
-msgid "Homepage"
-msgstr "Kezdőoldal"
-
-#: app/templates/error-handling/page-500.html:3
-msgid "Page 500"
-msgstr "500-as oldal"
-
-#: app/templates/error-handling/page-500.html:10
-msgid "Internal Server Error"
-msgstr "Belső kiszolgálóhiba"
-
-#: app/templates/error-handling/page-500.html:11
-msgid "Something went wrong on our side, please contact us!"
-msgstr "Valami hiba történt a részünkről, kérlek vedd fel a kapcsolatot!"
-
-#: app/templates/error-handling/page-503.html:3
-msgid "Page 503"
-msgstr "503-as oldal"
-
-#: app/templates/error-handling/page-503.html:10
-msgid "Service unavailable"
-msgstr "Szolgáltatás nem elérhető"
-
-#: app/templates/error-handling/page-503.html:11
-msgid "The server is down for maintenance. Please come back a few moments later!"
-msgstr ""
-"A szerver nem elérhető karbantartás miatt. Látogass vissza pár percen "
-"belül!"
-
-#: app/templates/error-handling/page-503.html:12
-msgid "Admin-page"
-msgstr "Admin-oldal"
 
 #: app/templates/notifications/match-reminder-push.html:2
 msgid "You've forgotten to bet on some of today's matches!"

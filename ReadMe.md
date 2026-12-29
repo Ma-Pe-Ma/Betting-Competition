@@ -211,9 +211,6 @@ On the server side, the translation is implemented with `Flask-Babel` so the sit
 
 ## TO-DO
 * create static demo page for new client
-* fix unseen chat message count
-* solve schedulings: gunicorn now schedules tasks on each worker
-* fix error handling pages on server side
 * clean-up statistics + score calculation
 * create SQL views
 * admin gui cleanup

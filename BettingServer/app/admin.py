@@ -135,7 +135,7 @@ def send_notification():
 @sign_in_required(role=Role.ADMIN)
 def standings():
     with current_app.open_resource('./templates/notifications/standings.html', 'r') as standings_template, current_app.open_resource('./templates/notifications/standings-subject.txt', 'r') as subject:
-        standings = create_standings()
+        standings = create_standings(session.get('language'))
         date = time_handler.get_now_time_object().strftime('%Y.%m.%d')
 
         subject = render_template_string(subject.read(), date=date)
@@ -318,7 +318,7 @@ def maintain_toggle():
 @bp.route('/admin/manual-daily-checker', methods=['GET'])
 @sign_in_required(role=Role.ADMIN)
 def manual_daily_checker():
-    scheduler_handler.daily_checker()
+    scheduler_handler.request_daily_checker()
     return gettext('Daily checker manually initiated!'), 200
 
 @bp.route('/admin/standings-notification', methods=['GET'])

@@ -12,9 +12,13 @@ bp = Blueprint('standings', __name__, '''url_prefix="/standings"''')
 
 @bp.route('/standings', methods=['GET'])
 @sign_in_required()
-def standings(language = None):
+def standings():
+    return get_player_standings(session.get('language'))
+
+# independent of the signed in user and the session, so the scheduler can use it as well
+def get_player_standings(language = None):
     daily_point_parameters = score_calculator.get_daily_point_parameters()
-    daily_point_parameters.update({'now' : time_handler.get_now_time_object().strftime('%Y-%m-%dT%H:%M:%SZ'), 'l' : session['language'] or language})
+    daily_point_parameters.update({'now' : time_handler.get_now_time_object().strftime('%Y-%m-%dT%H:%M:%SZ'), 'l' : language})
 
     user_query = score_calculator.get_daily_points_by_current_time_query(users='SELECT username FROM bet_user ORDER BY UPPER(username)')
     user_query = '''
@@ -49,7 +53,7 @@ def standings(language = None):
     return players
 
 def create_standings(language = None):
-    players = standings(language)
+    players = get_player_standings(language)
 
     for player in players:
         player['point'] = player['days'][-1]['point']

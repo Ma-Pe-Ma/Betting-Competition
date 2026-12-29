@@ -5,6 +5,7 @@ from flask_babel import force_locale
 from sqlalchemy import text, bindparam
 
 from app.tools.db_handler import get_db
+from app.tools.cache_handler import cache
 from app.tools import database_manager
 from app.tools import time_handler
 from app.notification import notification_handler
@@ -16,6 +17,8 @@ import shutil
 import os
 
 scheduler = APScheduler()
+
+DAILY_CHECKER_REQUEST_KEY = 'daily_checker_requested'
 
 # obsoleted
 def backup_sqlite_database():
@@ -124,8 +127,9 @@ def daily_standings():
 
                 notification_object = notification_map[user.language]
 
-                subject = render_template_string(notification_object[0], date=user.date)
-                message_text = render_template_string(notification_object[1], username=user.username, date=user.date, standings=standings_map[user.language])
+                with force_locale(user.language):
+                    subject = render_template_string(notification_object[0], date=user.date)
+                    message_text = render_template_string(notification_object[1], username=user.username, date=user.date, standings=standings_map[user.language])
 
                 messages.append(notification_handler.get_notifier().create_message(sender='me', user=user._asdict(), subject=subject, message_text=message_text, subtype='html'))
 
@@ -168,13 +172,13 @@ def daily_checker():
             match_after_base_task_id = str(match.id) + '. match after base'
             # schedule database update
             current_app.logger.info('Scheduled database update after match (base time) : ' + after_base_time.strftime('%Y-%m-%d %H:%M'))
-            scheduler.add_job(id = match_after_base_task_id, func=update_results, trigger='date', run_date=after_base_time)
+            scheduler.add_job(id = match_after_base_task_id, func=update_results, trigger='date', replace_existing=True, run_date=after_base_time)
 
             after_extra_time = match_time_object + timedelta(hours=match_time_length['extra_time'])
             match_after_extra_task_id = str(match.id) + '. match after extra'
             # schedule database update
             current_app.logger.info('Scheduled database update after match (extra time) : ' + after_extra_time.strftime('%Y-%m-%d %H:%M'))
-            scheduler.add_job(id = match_after_extra_task_id, func=update_results, trigger='date', run_date=after_extra_time)
+            scheduler.add_job(id = match_after_extra_task_id, func=update_results, trigger='date', replace_existing=True, run_date=after_extra_time)
 
             if i == len(matches) - 1:
                 time_after_last_match = (lambda time : None if utc_now > time else time)(match_time_object + timedelta(hours=match_time_length['extra_time'], minutes=5))
@@ -182,12 +186,24 @@ def daily_checker():
         # send out first
         if one_hour_before_first_match is not None:
             current_app.logger.info('Scheduled match reminder at: ' + one_hour_before_first_match.strftime('%Y-%m-%d %H:%M'))
-            scheduler.add_job(id = 'Daily match reminder', func=match_reminder_once_per_day, trigger='date', run_date=one_hour_before_first_match, args=[match_ids_today])
+            scheduler.add_job(id = 'Daily match reminder', func=match_reminder_once_per_day, trigger='date', replace_existing=True, run_date=one_hour_before_first_match, args=[match_ids_today])
 
         #schedule sending daily standings
         if time_after_last_match is not None:
             current_app.logger.info('Scheduled standings reminder at: ' + (after_extra_time + timedelta(minutes=1)).strftime('%Y-%m-%d %H:%M'))
-            scheduler.add_job(id = 'Daily standings reminder', func=daily_standings, trigger='date', run_date=after_extra_time + timedelta(minutes=5))
+            scheduler.add_job(id = 'Daily standings reminder', func=daily_standings, trigger='date', replace_existing=True, run_date=after_extra_time + timedelta(minutes=5))
+
+# the scheduler runs in its own process, so the web workers can only leave a request for it in the shared cache
+def request_daily_checker():
+    cache.set(DAILY_CHECKER_REQUEST_KEY, True, timeout=300)
+
+def process_daily_checker_request():
+    with scheduler.app.app_context():
+        if not cache.get(DAILY_CHECKER_REQUEST_KEY):
+            return
+
+        cache.delete(DAILY_CHECKER_REQUEST_KEY)
+        daily_checker()
 
 def init_scheduler(app):    
     # if you don't wanna use a config, you can set options here:
@@ -196,5 +212,8 @@ def init_scheduler(app):
 
     #schedule checker to run at every day at midnight
     scheduler.add_job(id = 'Daily Task', func = daily_checker, trigger = 'cron', hour = 0, minute = 0, second = 0)
+
+    #check regularly if an admin requested the daily checker manually
+    scheduler.add_job(id = 'Daily checker request', func = process_daily_checker_request, trigger = 'interval', seconds = 10)
 
     scheduler.start()

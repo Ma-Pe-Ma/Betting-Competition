@@ -5,4 +5,5 @@ interface User {
   messages: Alert[] | null
   timezone: string | null
   maintenance: boolean | null
+  commentNr: number | null
 }
