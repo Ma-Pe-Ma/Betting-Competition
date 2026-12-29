@@ -35,15 +35,28 @@ def match_update():
     return gettext('Match data successfully updated!'), 200
 
 @bp.route('/admin/matches')
+@sign_in_required(role=Role.ADMIN)
 def matches():
-    query_string = text("SELECT match.id, match.datetime, match.goal1, match.goal2, match.odd1, match.oddX, match.odd2, match.max_bet, t1.translation AS team1, t2.translation as team2 "
-                        "FROM match "
-                        "LEFT JOIN team_translation AS t1 ON t1.name = match.team1 AND t1.language = :l "
-                        "LEFT JOIN team_translation AS t2 ON t2.name = match.team2 AND t2.language = :l "
-                        "ORDER BY match.datetime")
+    # list every match grouped by days (in the user's timezone), in the same format as the home page
+    query_string = text("SELECT match.id, match.datetime, match.goal1, match.goal2, match.odd1, match.oddX, match.odd2, match.max_bet, "
+                            "tr1.translation AS team1, tr2.translation AS team2, tr3.translation AS round, "
+                            "date(match.local_datetime) AS date, strftime('%H:%M', match.local_datetime) AS time, (strftime('%w', match.local_datetime) + 6) % 7 AS weekday "
+                        "FROM (SELECT match.*, time_converter(match.datetime, 'utc', :tz) AS local_datetime FROM match) AS match "
+                        "LEFT JOIN team_translation AS tr1 ON tr1.name = match.team1 AND tr1.language = :l "
+                        "LEFT JOIN team_translation AS tr2 ON tr2.name = match.team2 AND tr2.language = :l "
+                        "LEFT JOIN team_translation AS tr3 ON tr3.name = match.round AND tr3.language = :l "
+                        "ORDER BY date ASC, time ASC, match.id ASC")
     result = get_db().session.execute(query_string, {'l' : session['language'], 'tz' : g.user['timezone']})
 
-    return [match._asdict() for match in result.fetchall()]
+    days = []
+
+    for match in result.fetchall():
+        if len(days) == 0 or days[-1]['date'] != match.date:
+            days.append({'date' : match.date, 'weekday' : match.weekday, 'number' : len(days) + 1, 'matches' : []})
+
+        days[-1]['matches'].append(match._asdict())
+
+    return days
 
 @bp.route('/admin/match-get', methods=['GET'])
 @sign_in_required(role=Role.ADMIN)
@@ -51,7 +64,7 @@ def odd_get():
     try:
         matchID = int(request.args.get('matchID'))
 
-        query_string = text("SELECT match.id, ROUND(match.odd1, 2) AS odd1, ROUND(match.oddX, 2) AS oddX, ROUND(match.odd2, 2) AS odd2, match.datetime, match.round, match.max_bet, match.goal1 AS bgoal1, match.goal2 AS bgoal2, "
+        query_string = text("SELECT match.id, ROUND(match.odd1, 2) AS odd1, ROUND(match.oddX, 2) AS oddX, ROUND(match.odd2, 2) AS odd2, strftime('%Y-%m-%dT%H:%M:%SZ', match.datetime) AS datetime, match.round, match.max_bet, match.goal1 AS bgoal1, match.goal2 AS bgoal2, "
                             "t1.translation AS team1, t2.translation AS team2 "
                             "FROM match "
                             "LEFT JOIN team_translation AS t1 ON t1.name = match.team1 AND t1.language = :l "
@@ -196,6 +209,7 @@ def set_groups():
     return gettext('Group results set successfully!'), 200
 
 @bp.route('/admin/tournament-bet-get', methods=['GET'])
+@sign_in_required(role=Role.ADMIN)
 def tournament_bet_get():
     tournament_bets = []
     if time_handler.get_now_time_object() > time_handler.parse_datetime_string(current_app.config['DEADLINE_TIMES']['tournament_end']) - timedelta(minutes=30):
@@ -305,7 +319,7 @@ def database_file():
 @bp.route('/admin/maintenance', methods=['GET'])
 @sign_in_required(role=Role.ADMIN)
 def maintenance():
-    return {'scheduledTasks' : scheduler_handler.scheduler.get_jobs()}
+    return {'scheduledTasks' : [str(job) for job in scheduler_handler.scheduler.get_jobs()]}
 
 @bp.route('/admin/maintenance-set', methods=['GET'])
 @sign_in_required(role=Role.ADMIN)

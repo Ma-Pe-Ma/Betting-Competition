@@ -1,37 +1,49 @@
-<div class="container">
-    <button class="btn btn-primary btn-sm" type="submit" i18n="@@updateFixture" (click)="fetchFromFixture()">Update match data from fixture</button>
+<div class="container px-0">
+    <button class="btn btn-primary btn-sm" type="button" i18n="@@updateFixture" (click)="fetchFromFixture()">Update match data from fixture</button>
 
-    <div class="row mb-3 mt-3 text-center">
-        <div class="col-1 themed-grid-col0 d-flex align-items-center justify-content-center"><div class="ms-3">#</div></div>
-        <div class="col-3 col-sm-2 themed-grid-col0 d-flex align-items-center justify-content-center" i18n="@@time">Time</div>
-        <div class="col-4 col-sm-4 themed-grid-col0 d-flex align-items-center justify-content-center" i18n="@@teams">Teams</div>
-        <div class="col-2 themed-grid-col0 d-flex align-items-center justify-content-center d-none d-sm-block">1 / X / 2</div>
-        <div class="col-2 col-sm-1 themed-grid-col0 d-flex align-items-center justify-content-center" i18n="@@result">Result</div>
-        <div class="col-2 themed-grid-col0 d-flex align-items-center justify-content-center" i18n="@@maxBet">Max bet</div>
+    <div class="row g-0 mb-3 mt-3 text-center admin-match-header">
+        <div class="col-2 col-lg-1 themed-grid-col0 d-flex align-items-center justify-content-center">#</div>
+        <div class="col-2 col-lg-1 themed-grid-col0 d-flex align-items-center justify-content-center" i18n="@@time">Time</div>
+        <div class="col-4 col-lg-3 themed-grid-col0 d-flex align-items-center justify-content-center" i18n="@@teams">Teams</div>
+        <div class="col-lg-2 themed-grid-col0 d-none d-lg-flex align-items-center justify-content-center" i18n="@@round">Round</div>
+        <div class="col-lg-2 themed-grid-col0 d-none d-lg-flex align-items-center justify-content-center">1 / X / 2</div>
+        <div class="col-2 themed-grid-col0 d-flex align-items-center justify-content-center" i18n="@@result">Result</div>
+        <div class="col-2 col-lg-1 themed-grid-col0 d-flex align-items-center justify-content-center" i18n="@@maxBet">Max bet</div>
     </div>
 
-    @for (match of matches; track match.id; let i = $index) {
-    <div class="row mb-3 mt-3 text-center">
-        <div class="col-1 themed-grid-col1 d-flex align-items-center justify-content-center"><button type="button" class="ms-3 btn btn-sm btn-primary" (click)="modifyMatch(match.id!)">{{match.id}}</button></div>
-        <div class="col-4 col-sm-2 themed-grid-col1 d-flex align-items-center justify-content-center">{{match.datetime | localDate:user.timezone!:'datetime'}}</div>
-        <div class="col-4 col-sm-4 themed-grid-col1 d-flex align-items-center justify-content-center">
+    @for (day of days; track day.date) {
+    <div class="mb-3">
+        <span>{{day.number}}. </span>
+        <span i18n="@@day">day</span>
+        <span> - {{day.date}} - {{day.weekday | dayName}}</span>
+    </div>
+
+    @for (match of day.matches; track match.id) {
+    <div class="row g-0 mb-3 text-center">
+        <div class="col-2 col-lg-1 themed-grid-col1 d-flex align-items-center justify-content-center">
+            <button type="button" class="btn btn-sm btn-primary" (click)="modifyMatch(match.id!)">{{match.id}}</button>
+        </div>
+        <div class="col-2 col-lg-1 themed-grid-col1 d-flex align-items-center justify-content-center">{{match.time}}</div>
+        <div class="col-4 col-lg-3 themed-grid-col1 d-flex flex-column flex-lg-row align-items-center justify-content-center">
             @if (match.team1) {
-                <span>{{ match.team1 }}</span>
-            } 
-            @else {
-                <span i18n="@@unknown">unknown</span>
+                <span class="team text-truncate text-lg-end" title="{{ match.team1 }}">{{ match.team1 }}</span>
             }
-            <span> - </span>
+            @else {
+                <span class="team text-truncate text-lg-end" i18n="@@unknown">unknown</span>
+            }
+            <span class="mx-2 flex-shrink-0 d-none d-lg-inline">–</span>
             @if (match.team2) {
-                <span>{{ match.team2 }}</span>
-            } 
-            @else {
-                <span i18n="@@unknown">unknown</span>
+                <span class="team text-truncate text-lg-start" title="{{ match.team2 }}">{{ match.team2 }}</span>
             }
-        </div> 
-        <div class="col-2 themed-grid-col1 d-flex align-items-center justify-content-center d-none d-sm-flex">{{(match.odd1 | number:'1.1-2') ?? '?'}} / {{(match.oddX | number:'1.1-2') ?? '?'}} / {{(match.odd2 | number:'1.1-2') ?? '?'}}</div>
-        <div class="col-2 col-sm-1 themed-grid-col1 d-flex align-items-center justify-content-center"><span class="badge" [class]="match.goal1 !== null ? 'bg-success' : 'bg-danger'">{{match.goal1 ?? '?'}}-{{match.goal2 ?? '?'}}</span></div>
-        <div class="col-2 themed-grid-col1 d-flex align-items-center justify-content-center">{{match.max_bet}}</div>
+            @else {
+                <span class="team text-truncate text-lg-start" i18n="@@unknown">unknown</span>
+            }
+        </div>
+        <div class="col-lg-2 themed-grid-col1 d-none d-lg-flex align-items-center justify-content-center">{{match.round}}</div>
+        <div class="col-lg-2 themed-grid-col1 d-none d-lg-flex align-items-center justify-content-center">{{(match.odd1 | number:'1.1-2') ?? '?'}} / {{(match.oddX | number:'1.1-2') ?? '?'}} / {{(match.odd2 | number:'1.1-2') ?? '?'}}</div>
+        <div class="col-2 themed-grid-col1 d-flex align-items-center justify-content-center"><span class="badge" [class]="match.goal1 != null ? 'bg-success' : 'bg-danger'">{{match.goal1 ?? '?'}}-{{match.goal2 ?? '?'}}</span></div>
+        <div class="col-2 col-lg-1 themed-grid-col1 d-flex align-items-center justify-content-center">{{match.max_bet}}</div>
     </div>
+    }
     }
 </div>

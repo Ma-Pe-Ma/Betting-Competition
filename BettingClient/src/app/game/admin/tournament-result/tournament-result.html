@@ -1,31 +1,30 @@
-<div class="container">
-@for(bet of tournamentBets; track bet) {
-    <div class="row ms-3 mt-2">
-        <div class="col-1">{{$index + 1}}</div>
-        <div class="col-3 col-md-2">{{bet.username}}</div>
-        <div class="col-3 col-md-2">{{bet.local_name}}</div>
-        <div class="col-3 col-md-2">{{bet.result | resultName }}</div>
-        <div ngbDropdown class="col-2">
-            <button type="button" class="btn btn-outline-primary" id="dropdownBasic1" ngbDropdownToggle>
+<div class="container px-0">
+    @for (bet of tournamentBets; track bet.username) {
+    <div class="row g-2 py-2 align-items-center border-bottom">
+        <div class="col-12 col-md-3 fw-bold text-break">{{$index + 1}}. {{bet.username}}</div>
+        <div class="col-6 col-md-3 text-break">{{bet.local_name}}</div>
+        <div class="col-6 col-md-3">{{bet.result | resultName }}</div>
+        <div ngbDropdown class="col-12 col-md-3">
+            <button type="button" class="btn btn-sm btn-outline-primary" ngbDropdownToggle>
                 {{getSuccessName(bet.success)}}
             </button>
-            <div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+            <div ngbDropdownMenu>
                 <button ngbDropdownItem (click)="selectSuccess(bet, 0)">{{getSuccessName(0)}}</button>
                 <button ngbDropdownItem (click)="selectSuccess(bet, 1)">{{getSuccessName(1)}}</button>
                 <button ngbDropdownItem (click)="selectSuccess(bet, 2)">{{getSuccessName(2)}}</button>
             </div>
         </div>
     </div>
-}
+    }
 
-@if (tournamentBets.length > 0) {
-    <button class="btn btn-primary btn-sm ms-3 mt-3 mb-1" type="button" id="send" (click)="postTournamentBets()">Send</button> 
-}
-@else {
-    <h6 class="row mt-3 ms-2 mb-3" i18n="@@tournamentLater">Tournament bet evaluation will take place later.</h6>
-}
+    @if (tournamentBets.length > 0) {
+        <button class="btn btn-primary btn-sm mt-3" type="button" (click)="postTournamentBets()" i18n="@@send">Send</button>
+    }
+    @else {
+        <h6 i18n="@@tournamentLater">Tournament bet evaluation will take place later.</h6>
+    }
 
-@for (alert of alerts; track alert) {
-    <ngb-alert [type]="alert.type" (closed)="close(alert)">{{ alert.message }}</ngb-alert>
-}
+    @for (alert of alerts; track alert) {
+        <ngb-alert class="d-block mt-3" [type]="alert.type" (closed)="close(alert)">{{ alert.message }}</ngb-alert>
+    }
 </div>

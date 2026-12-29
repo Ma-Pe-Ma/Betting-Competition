@@ -1,18 +1,20 @@
-<div class="mb-3">
-    <button class="btn btn-primary btn-sm" type="submit" (click)="sendStandingsImmediately()" i18n="@@sendStandings">Sending standings immediately</button>
-</div>
+<div class="container px-0">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <button class="btn btn-primary btn-sm" type="button" (click)="getStandings()" i18n="@@generate">Generate</button>
+        <button class="btn btn-primary btn-sm" type="button" (click)="sendStandingsImmediately()" i18n="@@sendStandings">Sending standings immediately</button>
+    </div>
 
- <div class="container mt-3">
-    <button class="btn btn-primary btn-sm mt-0 mb-2" type="button" (click)="getStandings()" i18n="@@generate">Generate</button> 
+    <div class="mb-3">
+        <div class="mb-1" i18n="@@emailAddress">Email addresses</div>
+        <div class="form-control output text-break user-select-all">{{emails}}</div>
+    </div>
 
-    <div class="container mt-3">
-        <label i18n="@@emailAddress">Email addresses</label>
-        <div class="list-group list-group-flush border-bottom scrollarea bg-secondary user-select-all">{{emails}}</div>
-        <label class="mt-2" i18n="@@standings">Standings</label>
-        <div class="list-group list-group-flush border-bottom scrollarea bg-secondary user-select-all">{{standings}}</div>
+    <div>
+        <div class="mb-1" i18n="@@standings">Standings</div>
+        <div class="form-control output text-break user-select-all">{{standings}}</div>
     </div>
 
     @for (alert of alerts; track alert) {
-        <ngb-alert [type]="alert.type" (closed)="close(alert)">{{ alert.message }}</ngb-alert>
+        <ngb-alert class="d-block mt-3" [type]="alert.type" (closed)="close(alert)">{{ alert.message }}</ngb-alert>
     }
 </div>

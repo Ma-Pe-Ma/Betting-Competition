@@ -24,7 +24,7 @@ def match_bet():
 
     query_string = text("SELECT match.id, ROUND(match.odd1, 2) AS odd1, ROUND(match.oddX, 2) AS oddX, ROUND(match.odd2, 2) AS odd2, match.round, match.max_bet, match.goal1, match.goal2, "
                             "tr1.translation AS team1, tr2.translation AS team2, "
-                            "date(match.local_datetime) AS date, strftime('%H:%M', match.local_datetime) AS time, match.local_datetime AS datetime, (strftime('%w', match.local_datetime) + 6) % 7 AS weekday, "
+                            "date(match.local_datetime) AS date, strftime('%H:%M', match.local_datetime) AS time, strftime('%Y-%m-%dT%H:%M:%SZ', match.datetime) AS datetime, (strftime('%w', match.local_datetime) + 6) % 7 AS weekday, "
                             "bet.goal1 as bgoal1, bet.goal2 as bgoal2, bet.bet as bet, "
                             "(unixepoch(:now) > unixepoch(match.datetime)) as active "
                         "FROM (SELECT match.*, time_converter(match.datetime, 'utc', :tz) AS local_datetime FROM match) AS match "

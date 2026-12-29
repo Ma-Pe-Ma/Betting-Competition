@@ -61,6 +61,7 @@ export const paths = {
         },
         resetKeys: '/admin/reset-keys',
         maintenance: {
+            get: '/admin/maintenance',
             dbUpload: '/admin/database'
         },
         teamData: '/admin/team-data'

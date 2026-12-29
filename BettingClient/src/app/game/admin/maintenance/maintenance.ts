@@ -18,6 +18,19 @@ export class Maintenance {
   
   constructor(private http: HttpClient, private clientConfigService: ClientConfigService) {
     this.serverAddress = this.clientConfigService.clientConfig.endpoint;
+    this.fetchScheduledTasks();
+  }
+
+  fetchScheduledTasks() {
+    this.http.get<{scheduledTasks: string[]}>(paths.admin.maintenance.get)
+      .subscribe({
+        next: (maintenance: {scheduledTasks: string[]}) => {
+          this.scheduledTasks = maintenance.scheduledTasks;
+        },
+        error: (err: HttpErrorResponse) => {
+          console.error('Error fetching scheduled tasks:', err);
+        }
+      });
   }
 
   onFileSelected(event: any) {
@@ -26,12 +39,16 @@ export class Maintenance {
 
   uploadDB() {
     if (!this.selectedFile) {
-      this.alerts.push({message: 'No file selected!', type: 'danger'} as Alert); 
+      this.alerts.push({message: $localize`:@@noFile:No file selected!`, type: 'danger'} as Alert); 
       return;
     } 
 
+    if (!confirm($localize`:@@confirmDbUpload:This will replace the live database, and all current data will be lost! Are you sure you want to continue?`)) {
+      return;
+    }
+
     const formData = new FormData();
-    formData.append('file', this.selectedFile);
+    formData.append('database', this.selectedFile);
 
     let path = paths.admin.maintenance.dbUpload;
 
