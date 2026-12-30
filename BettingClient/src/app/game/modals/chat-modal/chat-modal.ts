@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, Output } from '@angular/core';
+import { Component, ViewChild, ElementRef, Output, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { MarkdownComponent, provideMarkdown } from 'ngx-markdown';
@@ -12,6 +12,7 @@ import { paths } from '../../../paths';
   selector: 'app-chat-modal',
   imports: [MarkdownComponent, FormsModule, NgbAlertModule],
   templateUrl: './chat-modal.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [provideMarkdown()]
 })
 export class ChatModal {

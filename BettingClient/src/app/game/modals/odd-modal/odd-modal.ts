@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RESULTNAME_MAP, ResultNamePipe } from '../../../pipes/result-name-pipe';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
@@ -7,6 +7,7 @@ type SortOrder = 'asc' | 'desc';
 @Component({
   selector: 'app-odd-modal',
   imports: [ResultNamePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './odd-modal.html'
 })
 export class OddModal {

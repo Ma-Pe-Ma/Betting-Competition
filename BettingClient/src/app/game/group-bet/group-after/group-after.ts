@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AuthService } from '../../../service/auth-service';
 import { DropdownSelector } from '../../dropdown-selector/dropdown-selector';
 import { GameConfigurationService } from '../../../service/game-configuration-service';
@@ -12,6 +12,7 @@ import { paths } from '../../../paths';
   selector: 'app-group-after',
   imports: [DropdownSelector, NgClass],
   providers: [ResultNamePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './group-after.html'
 })
 export class GroupAfter {

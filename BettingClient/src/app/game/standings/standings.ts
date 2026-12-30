@@ -1,4 +1,4 @@
-import { Component, ViewChild, NgZone } from '@angular/core';
+import { Component, ViewChild, NgZone, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { CanvasJSAngularChartsModule, CanvasJSChart } from '@canvasjs/angular-charts';
@@ -20,6 +20,7 @@ interface UserStanding {
 @Component({
   selector: 'app-standings',
   imports: [CanvasJSAngularChartsModule, DecimalPipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './standings.html'
 })
 export class Standings {

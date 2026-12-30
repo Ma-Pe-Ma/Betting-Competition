@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgbAlertModule } from '@ng-bootstrap/ng-bootstrap';
 import { paths } from '../../../paths';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
@@ -7,6 +7,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
   selector: 'app-generate-standings',
   imports: [NgbAlertModule],
   templateUrl: './generate-standings.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './generate-standings.scss'
 })
 export class GenerateStandings {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { DecimalPipe } from '@angular/common';
@@ -11,6 +11,7 @@ import { paths } from '../../../paths';
 @Component({
   selector: 'app-betting',
   imports: [DecimalPipe, DayNamePipe, NgTemplateOutlet],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './betting.html'
 })
 export class Betting {

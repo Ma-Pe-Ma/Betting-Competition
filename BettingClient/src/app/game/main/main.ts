@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { GameConfigurationService } from '../../service/game-configuration-service';
 import { MainState } from '../../models/main-state';
 import { Betting } from './betting/betting';
@@ -8,6 +8,7 @@ import { Statistics } from './statistics/statistics';
   selector: 'app-main',
   imports: [Betting, Statistics],
   templateUrl: './main.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true
 })
 export class Main {

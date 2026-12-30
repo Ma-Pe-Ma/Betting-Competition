@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { paths } from '../../../paths';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 
@@ -11,6 +11,7 @@ interface ResetKey {
 @Component({
   selector: 'app-password-reset',
   imports: [],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './password-reset.html'
 })
 export class PasswordReset {

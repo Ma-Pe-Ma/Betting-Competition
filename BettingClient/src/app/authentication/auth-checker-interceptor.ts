@@ -15,7 +15,7 @@ export const authCheckerInterceptor: HttpInterceptorFn = (req, next) => {
   const withCred = req.clone({ withCredentials: true});
 
   if (baseURL && !withCred.url.startsWith('http')) {
-    const absoluteURL = baseURL + withCred.url;  
+    const absoluteURL = baseURL.replace(/\/+$/, '') + '/' + withCred.url.replace(/^\/+/, '');  
     const cloned = withCred.clone({ url: absoluteURL });
 
     return next(cloned).pipe(

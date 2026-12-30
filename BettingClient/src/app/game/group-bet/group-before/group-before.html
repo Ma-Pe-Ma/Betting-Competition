@@ -79,7 +79,7 @@
                                 i18n="@@bet">Bet</label>
                             <div class="input-group">
                                 <input class="form-control px-2 text-center text-white bg-dark border-secondary"
-                                    id="tournamentBetCredit" type="number" [(ngModel)]="playerInput?.tournament!.bet"
+                                    id="tournamentBetCredit" type="number" [ngModel]="playerInput?.tournament?.bet" (ngModelChange)="tournamentBetChanged($event)"
                                     appClamp [minClamped]="0" [maxClamped]="betValues?.max_tournament_bet_value ?? 200">
                                 <span
                                     class="input-group-text text-white-50 bg-dark border-secondary px-2 small">/{{betValues?.max_tournament_bet_value}}</span>

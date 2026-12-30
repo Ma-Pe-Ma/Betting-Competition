@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { DayNamePipe } from '../../../pipes/day-name-pipe';
 import { DecimalPipe, DatePipe } from '@angular/common';
@@ -25,6 +25,7 @@ interface PlayerData {
 @Component({
   selector: 'app-player-results',
   imports: [DayNamePipe, DecimalPipe, DatePipe, DropdownSelector],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './player-results.html'
 })
 export class PlayerResults {

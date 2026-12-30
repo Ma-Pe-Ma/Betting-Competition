@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbAlertModule } from '@ng-bootstrap/ng-bootstrap';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
@@ -8,6 +8,7 @@ import { paths } from '../../../paths';
 @Component({
   selector: 'app-send-message',
   imports: [FormsModule, NgbAlertModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './send-message.html'
 })
 export class SendMessage {

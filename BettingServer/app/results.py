@@ -100,7 +100,7 @@ def results_by_user():
 def results_by_match():
     date = request.args.get('date')
 
-    match_query_string = '''WITH match_prize AS (''' + score_calculator.match_evaluation_query_string + ''') SELECT tr1.translation AS team1, tr2.translation AS team2, match.id AS id, tr3.translation AS round, match.goal1 AS goal1, match.goal2 AS goal2, 
+    match_query_string = '''WITH match_prize AS (''' + score_calculator.match_evaluation_query_string + ''') SELECT tr1.translation AS team1, tr2.translation AS team2, match.id AS id, tr3.translation AS round, strftime('%Y-%m-%dT%H:%M:%SZ', match.datetime) AS datetime, match.goal1 AS goal1, match.goal2 AS goal2, 
                                 match_prize.bonus * match_prize.bet AS bonus, match_prize.multiplier * match_prize.bet AS prize, match_prize.bet AS bet, 
                                 match_prize.diff AS credit_diff, match_prize.success, 
                                 bet_user.username AS username, match_prize.goal1 AS bgoal1, match_prize.goal2 AS bgoal2, 
@@ -121,7 +121,7 @@ def results_by_match():
     match_result = get_db().session.execute(match_query_string, {'date' : date, 'now' : time_handler.get_now_time_string_with_seconds(), 'l' : session['language'], 'bullseye' : hit_map['bullseye'], 'difference' : hit_map['difference']})
     matches = match_result.fetchall()
 
-    deletable_keys = ['odd1', 'oddX', 'odd2', 'round', 'team1', 'team2', 'goal1', 'goal2', 'id']
+    deletable_keys = ['odd1', 'oddX', 'odd2', 'round', 'team1', 'team2', 'goal1', 'goal2', 'id', 'datetime']
 
     result_matches = []
     for match in matches:

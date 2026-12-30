@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet, RouterModule, Router, NavigationEnd, Routes} from '@angular/router';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 import { routes as gameRoutes } from './game.routes';
@@ -12,6 +12,7 @@ import { PushNotificationService } from '../service/push-notification-service';
   imports: [RouterOutlet, RouterModule, NgbDropdownModule, NgbAlertModule, MarkdownComponent],
   standalone: true,
   templateUrl: './game.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [provideMarkdown()]
 })
 export class Game {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DecimalPipe } from '@angular/common';
 import { LocalDatePipe } from '../../../pipes/local-date-pipe';
@@ -60,6 +60,7 @@ interface MatchStatistics {
 @Component({
   selector: 'app-statistics',
   imports: [DecimalPipe, LocalDatePipe, CommonModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './statistics.html'
 })
 export class Statistics {

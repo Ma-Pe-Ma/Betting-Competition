@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { DropdownSelector } from '../../dropdown-selector/dropdown-selector';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { DecimalPipe } from '@angular/common';
+import { LocalDatePipe } from '../../../pipes/local-date-pipe';
+import { AuthService } from '../../../service/auth-service';
 import { paths } from '../../../paths';
 
 interface PlayerBet {
@@ -23,7 +25,8 @@ interface MatchContainer {
 
 @Component({
   selector: 'app-match-results',
-  imports: [DropdownSelector, DecimalPipe],
+  imports: [DropdownSelector, DecimalPipe, LocalDatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './match-results.html'
 })
 export class MatchResults {
@@ -33,7 +36,11 @@ export class MatchResults {
 
   everyValue: [string, string][] = [[$localize`:@@everyMatch:Every Match`, '']]
 
-  constructor(private http: HttpClient) {}
+  timezone: string;
+
+  constructor(private http: HttpClient, authService: AuthService) {
+    this.timezone = authService.getUser().timezone!;
+  }
 
   receiveSelectedDate(date: string) {
     if (this.dateMap.has(date)) {
