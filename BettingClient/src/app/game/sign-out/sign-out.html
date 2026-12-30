@@ -1,1 +1,8 @@
+@if (errorMessage) {
+<div class="container">
+    <ngb-alert type="danger" [dismissible]="false">{{ errorMessage }}</ngb-alert>
+</div>
+}
+@else {
 <div class="container" i18n="@@signOutMessage">Sign-out successful...</div>
+}

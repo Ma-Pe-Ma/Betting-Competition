@@ -1,13 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UserEditor } from '../../authentication/user-editor/user-editor';
 import { Reminder } from '../../authentication/reminder/reminder';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
 import { paths } from '../../paths';
 
 @Component({
   selector: 'app-profile',
   imports: [UserEditor, Reminder, NgbAlert],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './profile.html'
 })
 export class Profile {
@@ -25,9 +26,14 @@ export class Profile {
   postProfile() {
     let profilePath = paths.auth.profile.set;
 
-    this.http.post<Alert>(profilePath, this.userData)
-      .subscribe(alert => {
-          this.alerts.push(alert);
+    this.http.post(profilePath, this.userData, {responseType: 'text'})
+      .subscribe({
+        next: (message: string) => {
+          this.alerts.push({type: 'success', message: message});
+        },
+        error: (err: HttpErrorResponse) => {
+          this.alerts.push({type: 'danger', message: err.error});
+        }
       });
   }
 

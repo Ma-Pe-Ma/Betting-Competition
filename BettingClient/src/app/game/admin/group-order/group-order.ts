@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray} from '@angular/cdk/drag-drop';
 import { HttpClient, HttpErrorResponse} from '@angular/common/http';
 import { NgbAlertModule } from '@ng-bootstrap/ng-bootstrap';
@@ -8,6 +8,7 @@ import { paths } from '../../../paths';
 @Component({
   selector: 'app-group-order',
   imports: [CdkDropList, CdkDrag, NgbAlertModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './group-order.html'
 })
 export class GroupOrder {

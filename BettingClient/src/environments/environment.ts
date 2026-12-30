@@ -1,5 +1,7 @@
 export const environment = {
     languageKey: 'en',
     useMockTime: false,
-    mockTime: ''
+    mockTime: '',
+    serviceWorker: true,
+    demo: false
 };

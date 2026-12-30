@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { GameConfigurationService } from '../../service/game-configuration-service';
@@ -7,6 +7,7 @@ import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 @Component({
   selector: 'app-user-editor',
   imports: [FormsModule, NgbDropdownModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './user-editor.html'
 })
 export class UserEditor {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgbAlertModule } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule } from '@angular/forms';
 import { paths } from '../../../paths';
@@ -12,6 +12,7 @@ interface HomeMessageContainer {
 @Component({
   selector: 'app-home-message',
   imports: [NgbAlertModule, FormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './home-message.html'
 })
 export class HomeMessage {

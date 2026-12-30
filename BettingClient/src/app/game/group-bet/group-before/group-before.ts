@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { GameConfigurationService } from '../../../service/game-configuration-service';
 import { DecimalPipe } from '@angular/common';
@@ -16,6 +16,7 @@ import { ClampDirective } from '../../../../shared/directives/clamp.directive';
 @Component({
   selector: 'app-group-before',
   imports: [ClampDirective, DecimalPipe, ResultNamePipe, FormsModule, NgbAlertModule, NgbDropdownModule, CdkDropList, CdkDrag],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './group-before.html'
 })
 export class GroupBefore {
@@ -70,6 +71,12 @@ export class GroupBefore {
 
   resultSelected(result: number) {
     this.playerInput!.tournament!.result! = result;
+  }
+
+  tournamentBetChanged(bet: number) {
+    if (this.playerInput) {
+      this.playerInput.tournament.bet = bet;
+    }
   }
 
   getCurrentTournamentOdd(): number {

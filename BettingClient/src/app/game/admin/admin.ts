@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
 import { AdminMatch } from './admin-match/admin-match';
 import { HomeMessage } from './home-message/home-message';
@@ -13,6 +13,7 @@ import { PasswordReset } from './password-reset/password-reset';
 @Component({
   selector: 'app-admin',
   imports: [NgbAccordionModule, AdminMatch, HomeMessage, SendMessage, GenerateStandings, GroupOrder, TournamentResult, TeamData, Maintenance, PasswordReset],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './admin.html'
 })
 export class Admin {

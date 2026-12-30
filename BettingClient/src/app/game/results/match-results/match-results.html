@@ -12,6 +12,11 @@
         </div>
 
         <div class="row mb-2 ms-0">
+            <span class="col-5 col-sm-3 fw-bold" i18n="@@date">Date</span>
+            <span class="col-7 col-sm-9">{{container.match?.datetime | localDate:timezone:'datetime'}}</span>
+        </div>
+
+        <div class="row mb-2 ms-0">
             <span class="col-5 col-sm-3 fw-bold" i18n="@@result">Result</span>
             <span class="col-7 col-sm-9">{{container.match?.goal1 ?? '?'}} - {{container.match?.goal2 ?? '?'}}</span>
         </div>

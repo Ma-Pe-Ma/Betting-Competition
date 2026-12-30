@@ -1,15 +1,15 @@
 <div class="container px-0">
     <div class="mb-3">
         <label class="form-label" for="teamFile" i18n="@@teamDescription">Team description</label>
-        <input class="form-control" type="file" id="teamFile" accept=".csv" (change)="onFileSelected('team', $event)">
+        <input class="form-control" type="file" id="teamFile" accept=".csv" [disabled]="demo" (change)="onFileSelected('team', $event)">
     </div>
 
     <div class="mb-3">
         <label class="form-label" for="translationFile" i18n="@@teamTranslation">Team translation</label>
-        <input class="form-control" type="file" id="translationFile" accept=".csv" (change)="onFileSelected('translation', $event)">
+        <input class="form-control" type="file" id="translationFile" accept=".csv" [disabled]="demo" (change)="onFileSelected('translation', $event)">
     </div>
 
-    <button class="btn btn-primary btn-sm" type="button" (click)="uploadFiles()" i18n="@@upload">Upload</button>
+    <button class="btn btn-primary btn-sm" type="button" [disabled]="demo" (click)="uploadFiles()" i18n="@@upload">Upload</button>
 
     @for (alert of alerts; track alert) {
         <ngb-alert class="d-block mt-3" [type]="alert.type" (closed)="close(alert)">{{ alert.message }}</ngb-alert>

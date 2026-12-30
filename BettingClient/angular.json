@@ -33,6 +33,12 @@
             ],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "externalDependencies": [
+              "marked-katex-extension"
+            ],
+            "allowedCommonJsDependencies": [
+              "@canvasjs/charts"
+            ],
             "assets": [
               {
                 "glob": "**/*",
@@ -48,7 +54,7 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
+                  "maximumWarning": "700kB",
                   "maximumError": "1MB"
                 },
                 {
@@ -70,6 +76,16 @@
                   "with": "src/environments/environment.development.ts"
                 }
               ]
+            },
+            "demo": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.demo.ts"
+                }
+              ],
+              "outputHashing": "all",
+              "baseHref": "/assets/betting-competition/"
             },
             "hu-build": {
               "fileReplacements": [

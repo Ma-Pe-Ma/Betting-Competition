@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { NgbAlertModule } from '@ng-bootstrap/ng-bootstrap';
@@ -15,6 +15,7 @@ import { paths } from '../../paths';
   selector: 'app-register',
   imports: [UserEditor, Reminder, FormsModule, NgbAlertModule, MarkdownComponent],
   templateUrl: './register.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [provideMarkdown()]
 })
 export class Register {

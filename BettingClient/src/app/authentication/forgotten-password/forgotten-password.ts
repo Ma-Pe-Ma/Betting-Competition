@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { NgbAlertModule } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule } from '@angular/forms';
@@ -7,6 +7,7 @@ import { paths } from '../../paths';
 @Component({
   selector: 'app-forgotten-password',
   imports: [NgbAlertModule, FormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './forgotten-password.html'
 })
 export class ForgottenPassword {

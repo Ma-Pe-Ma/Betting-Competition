@@ -1,14 +1,19 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgbAlertModule } from '@ng-bootstrap/ng-bootstrap';
 import { paths } from '../../../paths';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-team-data',
   imports: [NgbAlertModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './team-data.html'
 })
 export class TeamData {
+  // file uploads and downloads are not available in the static demo
+  readonly demo = environment.demo;
+
   fileMap = new Map<string, File | null>([
     ['team', null],
     ['translation', null]

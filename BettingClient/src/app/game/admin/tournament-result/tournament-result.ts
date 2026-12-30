@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgbAlertModule } from '@ng-bootstrap/ng-bootstrap';
 import { HttpClient, HttpErrorResponse} from '@angular/common/http';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
@@ -14,6 +14,7 @@ const RESULTNAME_MAP: Record<number, string> = {
 @Component({
   selector: 'app-tournament-result',
   imports: [NgbAlertModule, NgbDropdownModule, ResultNamePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './tournament-result.html'
 })
 export class TournamentResult {

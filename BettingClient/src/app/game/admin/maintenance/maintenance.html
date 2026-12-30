@@ -1,11 +1,11 @@
 <div class="container px-0">
     <div class="pb-3 border-bottom">
         <label class="form-label" for="databaseFile" i18n="@@dbFile">Database file</label>
-        <input class="form-control mb-2" type="file" id="databaseFile" accept=".sqlite" (change)="onFileSelected($event)">
+        <input class="form-control mb-2" type="file" id="databaseFile" accept=".sqlite" [disabled]="demo" (change)="onFileSelected($event)">
         <div class="d-flex gap-2">
-            <button class="btn btn-primary btn-sm" type="button" (click)="uploadDB()" i18n="@@upload">Upload</button>
+            <button class="btn btn-primary btn-sm" type="button" [disabled]="demo" (click)="uploadDB()" i18n="@@upload">Upload</button>
             <form method="GET" action="{{serverAddress}}/admin/database">
-                <button class="btn btn-primary btn-sm" type="submit" i18n="@@download">Download</button>
+                <button class="btn btn-primary btn-sm" type="submit" [disabled]="demo" i18n="@@download">Download</button>
             </form>
         </div>
     </div>
@@ -13,7 +13,7 @@
     <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
         <span i18n="@@logFile">Log-file</span>
         <form method="GET" action="{{serverAddress}}/admin/log" target="_blank">
-            <button class="btn btn-primary btn-sm" type="submit" i18n="@@download">Download</button>
+            <button class="btn btn-primary btn-sm" type="submit" [disabled]="demo" i18n="@@download">Download</button>
         </form>
     </div>
 

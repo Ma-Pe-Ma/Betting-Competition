@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef } from '@angular/core';
+import { Component, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
@@ -9,6 +9,7 @@ import { paths } from '../../paths';
 @Component({
   selector: 'app-sign-in',
   imports: [RouterModule, FormsModule, NgbAlertModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './sign-in.html'
 })
 export class SignIn {

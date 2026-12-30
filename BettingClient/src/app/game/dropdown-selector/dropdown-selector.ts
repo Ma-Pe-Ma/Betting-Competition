@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 
@@ -6,6 +6,7 @@ import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
   selector: 'app-dropdown-selector',
   imports: [NgbDropdownModule],
   templateUrl: './dropdown-selector.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true
 })
 export class DropdownSelector {

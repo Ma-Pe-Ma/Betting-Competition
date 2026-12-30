@@ -1,15 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { NgbAlertModule } from '@ng-bootstrap/ng-bootstrap';
 import { ClientConfigService } from '../../../service/client-config-service';
 import { paths } from '../../../paths';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-maintenance',
   imports: [NgbAlertModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './maintenance.html'
 })
 export class Maintenance {
+  // file uploads and downloads are not available in the static demo
+  readonly demo = environment.demo;
+
   scheduledTasks: string[] = []
   serverAddress: string;
   alerts: Alert[] = []
@@ -17,7 +22,7 @@ export class Maintenance {
   selectedFile: File | null = null;
   
   constructor(private http: HttpClient, private clientConfigService: ClientConfigService) {
-    this.serverAddress = this.clientConfigService.clientConfig.endpoint;
+    this.serverAddress = this.clientConfigService.clientConfig.endpoint.replace(/\/+$/, '');
     this.fetchScheduledTasks();
   }
 

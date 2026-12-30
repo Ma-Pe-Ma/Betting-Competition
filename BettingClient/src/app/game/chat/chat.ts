@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgbAlertModule } from '@ng-bootstrap/ng-bootstrap';
@@ -12,6 +12,7 @@ import { paths } from '../../paths';
   selector: 'app-chat',
   imports: [NgbAlertModule, MarkdownComponent, LocalDatePipe],
   templateUrl: './chat.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [provideMarkdown()]
 })
 export class Chat {

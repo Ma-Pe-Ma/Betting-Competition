@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams, HttpErrorResponse } from '@angular/common/http';
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { finalize } from 'rxjs';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
@@ -12,6 +12,7 @@ import { ClampDirective } from '../../../../shared/directives/clamp.directive';
 @Component({
   selector: 'app-match-modal',
   imports: [NgbAlert, LocalDatePipe, FormsModule, ClampDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './match-modal.html'
 })
 export class MatchModal {

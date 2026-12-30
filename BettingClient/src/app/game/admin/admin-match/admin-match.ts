@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { DayNamePipe } from '../../../pipes/day-name-pipe';
@@ -10,6 +10,7 @@ import { paths } from '../../../paths';
   selector: 'app-admin-match',
   imports: [DecimalPipe, DayNamePipe],
   templateUrl: './admin-match.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin-match.scss'
 })
 export class AdminMatch {
